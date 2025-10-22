@@ -1,0 +1,11 @@
+# Run Listeners
+org.springframework.boot.SpringApplicationRunListener=\
+com.lsx.boot.listener.MySpringApplicationRunListener
+
+# Application Listeners
+org.springframework.context.ApplicationListener=\
+com.lsx.boot.listener.MyApplicationListener
+
+# Application Context Initializers
+org.springframework.context.ApplicationContextInitializer=\
+com.lsx.boot.listener.MyApplicationContextInitializer

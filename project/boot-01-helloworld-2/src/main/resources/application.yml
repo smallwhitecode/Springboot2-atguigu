@@ -1,0 +1,37 @@
+# yaml表示以上对象
+person:
+  # private String userName;
+  user-name: "zhangsan \n"
+  # private Boolean boss;
+  boss: false
+  # private Date birth;
+  birth: 2019/12/12 20:12:33
+  # private Integer age;
+  age: 18
+  # private Pet pet;
+  pet:
+    name: tomcat
+    weight: 23.4
+  # private String[] interests;
+  interests: [篮球,游泳]
+  # private List<String> animal;
+  animal:
+    - 阿猫
+    - 阿狗
+  # private Map<String, Object> score;
+  score:
+    english:  # key
+      first: 30 # value
+      second: 40
+      third: 50
+    math: [131,140,148]
+    chinese: {first: 128,second: 136}
+  # private Set<Double> salarys;
+  salarys: [3999,4999.98,5999.99]
+  # private Map<String, List<Pet>> allPets;
+  allPets:
+    sick:
+      - {name: 阿猫}
+      - {name: 阿🐕,weight: 47}
+    health: [{name: mario,weight: 47}]
+

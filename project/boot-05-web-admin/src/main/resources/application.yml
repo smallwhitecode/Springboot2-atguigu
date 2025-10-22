@@ -1,0 +1,83 @@
+spring:
+  jdbc:
+    template:
+      query-timeout: 3
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/db_account
+    username: root
+    password: 123456
+    druid:
+      aop-patterns: com.atguigu.admin.*  #监控SpringBean
+      filters: stat,wall     # 底层开启功能，stat（sql监控），wall（防火墙）
+
+      stat-view-servlet: # 配置监控页功能
+        enabled: true
+        login-username: admin
+        login-password: admin
+        resetEnable: false
+
+      web-stat-filter: # 监控web
+        enabled: true
+        urlPattern: /*
+        exclusions: '*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*'
+
+
+      filter:
+        stat: # 对上面filters里面的stat的详细配置
+          slow-sql-millis: 1000
+          logSlowSql: true
+          enabled: true
+        wall:
+          enabled: true
+          config:
+            drop-table-allow: false
+  #    type: com.zaxxer.hikari.HikariDataSource
+  boot:
+    admin:
+      client:
+        url: http://localhost:8888
+        instance:
+          prefer-ip: true
+  application:
+    name: boot05-web-admin
+#  redis:
+#    host: 127.0.0.1
+#    port: 6379
+#    password:
+
+
+# 配置mybatis规则
+mybatis:
+  #  config-location: classpath:mybatis/mybatis-config.xml
+  mapper-locations: classpath:mybatis/mapper/*.xml
+  configuration: #指定mybatis 全局配置文件中的相关配置项
+    map-underscore-to-camel-case: true
+
+
+management:
+  endpoints:
+    enabled-by-default: true # 开启所有默认监控端点（不配置也可以），不过为了安全建议改成false，需要哪个Endpoint就开启哪个就行了
+    web:
+      base-path: /actuator
+      exposure:
+        include: "*" # *表示以web方式暴露所以端点
+  endpoint: # 单独一个端点配置
+    health:
+      show-details: always
+      enabled: true
+    metrics:
+      enabled: true
+    info:
+      enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  appName: boot-admin
+  appVersion: 1.0.0
+  msg: hello world
+  mavenProjectName: @project.artifactId@  # 根据当前maven的pom.xml按照层级取值
+  mavenParent: @project.parent@
+
